@@ -999,9 +999,6 @@ h2 {
 .gallery-instagram > img {
   object-position: center 43%;
 }
-.gallery-reel > img {
-  object-fit: contain;
-}
 .gallery-platform {
   position: absolute;
   top: 16px;
