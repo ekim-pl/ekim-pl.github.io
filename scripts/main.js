@@ -112,11 +112,17 @@ languageButtons.forEach((button) => {
 
 const galleryVideoDialog = document.getElementById("gallery-video-dialog");
 const galleryVideo = galleryVideoDialog.querySelector("iframe");
-document.querySelector(".gallery-video-trigger").addEventListener("click", (event) => {
-  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  galleryVideoDialog.showModal();
-  galleryVideo.src = "https://www.youtube-nocookie.com/embed/VHEe8KECsPo?autoplay=1&playsinline=1&rel=0";
+document.querySelectorAll(".gallery-video-trigger").forEach((trigger) => {
+  trigger.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const videoId = new URL(trigger.href).searchParams.get("v");
+    const title = trigger.querySelector("h3").textContent.trim();
+    galleryVideoDialog.setAttribute("aria-label", title);
+    galleryVideo.title = title;
+    galleryVideoDialog.showModal();
+    galleryVideo.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0`;
+  });
 });
 galleryVideoDialog.querySelector(".intro-close").addEventListener("click", () => galleryVideoDialog.close());
 galleryVideoDialog.addEventListener("click", (event) => {
