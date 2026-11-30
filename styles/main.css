@@ -629,6 +629,14 @@ h2 {
   margin: 26px 0 9px;
   font-size: 18px;
 }
+.project-card-placeholder {
+  justify-content: center;
+  text-align: center;
+}
+.project-card-placeholder h3 {
+  margin: 0;
+  color: var(--muted);
+}
 .project-card p {
   margin: 0;
   color: var(--muted);
