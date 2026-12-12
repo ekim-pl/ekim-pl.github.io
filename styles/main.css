@@ -629,14 +629,6 @@ h2 {
   margin: 26px 0 9px;
   font-size: 18px;
 }
-.project-card-placeholder {
-  justify-content: center;
-  text-align: center;
-}
-.project-card-placeholder h3 {
-  margin: 0;
-  color: var(--muted);
-}
 .project-card p {
   margin: 0;
   color: var(--muted);
@@ -657,6 +649,7 @@ h2 {
 }
 .project-links {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: auto;
   padding-top: 20px;
@@ -967,11 +960,11 @@ h2 {
 .gallery-card-instagram {
   --gallery-accent: #ff86bd;
 }
-.gallery-card:hover {
+.gallery-card[href]:hover {
   transform: translateY(-4px);
   border-color: var(--gallery-accent);
 }
-.gallery-card:focus-visible {
+.gallery-card[href]:focus-visible {
   outline: 2px solid var(--gallery-accent);
   outline-offset: 5px;
 }
@@ -981,7 +974,7 @@ h2 {
   overflow: hidden;
   isolation: isolate;
 }
-.gallery-frame::after {
+.gallery-card[href] .gallery-frame::after {
   content: "";
   position: absolute;
   inset: 0;
