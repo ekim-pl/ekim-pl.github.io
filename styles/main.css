@@ -974,7 +974,7 @@ h2 {
   overflow: hidden;
   isolation: isolate;
 }
-.gallery-card[href] .gallery-frame::after {
+.gallery-card[href] .gallery-frame:not(.gallery-poster)::after {
   content: "";
   position: absolute;
   inset: 0;
